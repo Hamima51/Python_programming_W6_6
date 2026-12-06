@@ -4,13 +4,11 @@ UPPER_ALPHABETS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
 def writeFile(Filename: str, Content: str) -> None:
-    """Save the encrypted text to a file with the given filename."""
     with open(Filename, 'w', encoding="UTF-8") as file:
         file.write(Content)
 
 
 def askRows() -> str:
-    """Collect multiple lines of text from the user until an empty line is entered."""
     rows = []
     while True:
         row = input("Insert row(empty stops): ")
@@ -21,7 +19,6 @@ def askRows() -> str:
 
 
 def shiftCharacter(Character: str, Alphabets: str, Shift: int = 13) -> str:
-    """Shift a character by Shift positions in the given alphabet."""
     if Character not in Alphabets:
         return Character
     index = Alphabets.index(Character)
@@ -30,7 +27,6 @@ def shiftCharacter(Character: str, Alphabets: str, Shift: int = 13) -> str:
 
 
 def rot13(Content: str) -> str:
-    """Apply the ROT13 cipher to the input string."""
     result = []
     for char in Content:
         if char in LOWER_ALPHABETS:
@@ -43,7 +39,6 @@ def rot13(Content: str) -> str:
 
 
 def main() -> None:
-    """Run the full program: input, ciphering, output, and saving."""
     print("Program starting.\n")
     print("Collecting plain text rows for ciphering.")
     plain_text = askRows()
